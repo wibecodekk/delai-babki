@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кнопка Бабло — AI-платформа для SEO-сайтов</title>
+<meta name="description" content="Кнопка Бабло — AI-платформа для создания SEO-оптимизированных сайтов. 12-этапный анализ конкурентов, генерация уникального контента, адаптивная вёрстка и публикация в один клик.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=40">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gradSpin" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--violet)"/>
+      <stop offset="1" style="stop-color:var(--grad-end)"/>
+      <animateTransform attributeName="gradientTransform" type="rotate" from="0 24 24" to="360 24 24" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="gradSpinWarm" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f99c00"/>
+      <stop offset="1" style="stop-color:var(--violet)"/>
+      <animateTransform attributeName="gradientTransform" type="rotate" from="0 20 20" to="360 20 20" dur="5s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="orb-wrap" data-parallax="0.18"><div class="orb orb-a"></div></div>
+  <div class="orb-wrap" data-parallax="-0.12"><div class="orb orb-b"></div></div>
+  <div class="grid-fx"></div>
+</div>
+
+<div class="shader-bg-wrap" aria-hidden="true">
+  <canvas id="shaderBg" class="shader-bg"></canvas>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner container">
+    <a href="#top" class="logo">
+      <img class="logo-mark" src="assets/logo.png" alt="Кнопка Бабло">
+      Кнопка Бабло
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Возможности</a>
+      <a href="#seo">SEO-анализ</a>
+      <a href="#process">Процесс</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm" href="https://кнопка-бабло.рф/login">
+        Войти
+        <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-video-bg" id="heroVideoWrap">
+      <video class="hero-video" id="heroVideo" muted playsinline preload="auto">
+        <source src="assets/hero.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>AI-платформа для SEO-сайтов</div>
+        <h1 class="hero-title">
+          Создавайте SEO-сайты<br>
+          <span class="grad-text">за минуты</span>, не за недели
+        </h1>
+        <p class="hero-sub">
+          Кнопка Бабло — AI-платформа для создания SEO-оптимизированных сайтов. 12-этапный анализ конкурентов, генерация уникального контента, адаптивная вёрстка и публикация в один клик.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="https://кнопка-бабло.рф/login">
+            Попробовать бесплатно
+            <svg class="btn-arrow" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#process">
+            Как это работает
+          </a>
+        </div>
+        <p class="hero-demo-hint" id="heroDemoHint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8.5 5.2v13.6a1 1 0 0 0 1.53.85l10.9-6.8a1 1 0 0 0 0-1.7l-10.9-6.8a1 1 0 0 0-1.53.85z" fill="currentColor"/></svg>
+          Нажмите кнопку справа, чтобы посмотреть демонстрацию
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="compare container centered-section" id="compare">
+    <div class="section-head">
+      <h2>Как обычно, и как <span class="grad-text nowrap">с нами</span></h2>
+      <p>Тот же результат — без недель согласований и команды исполнителей.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card compare-old" data-reveal>
+        <span class="compare-tag">Обычным способом</span>
+        <ul class="compare-list">
+          <li><span class="compare-badge"><svg class="compare-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="compare-text">Собрать семантику и ключевые запросы</span><span class="compare-time">2–3 дня</span></li>
+          <li><span class="compare-badge"><svg class="compare-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="compare-text">Написать тексты под каждую страницу</span><span class="compare-time">3–5 дней</span></li>
+          <li><span class="compare-badge"><svg class="compare-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="compare-text">Свести структуру и создать множество страниц</span><span class="compare-time">2–4 дня</span></li>
+          <li><span class="compare-badge"><svg class="compare-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="compare-text">Нанять как минимум пару специалистов</span><span class="compare-time">1–2 недели</span></li>
+          <li><span class="compare-badge"><svg class="compare-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="compare-text">Ждать согласований и доработок</span><span class="compare-time">2–4 недели</span></li>
+        </ul>
+        <div class="compare-total">Итого: <span>до 1,5 месяцев</span></div>
+      </div>
+
+      <div class="compare-vs"><span>VS</span></div>
+
+      <div class="compare-card compare-new" data-reveal>
+        <span class="compare-tag compare-tag-new">Через <a class="compare-brand-link" href="https://кнопка-бабло.рф/login">Кнопка Бабло</a></span>
+        <ul class="compare-list compare-list-new">
+          <li><span class="compare-badge compare-badge-new"><svg class="compare-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.2l3.5 3.5L13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="compare-text">Указываете нишу и регион</span><span class="compare-time compare-time-new">1 минута</span></li>
+          <li><span class="compare-badge compare-badge-new"><svg class="compare-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.2l3.5 3.5L13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="compare-text">AI берёт запросы, тексты и структуру на себя</span><span class="compare-time compare-time-new">2–3 минуты</span></li>
+          <li><span class="compare-badge compare-badge-new"><svg class="compare-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.2l3.5 3.5L13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="compare-text">Без найма специалистов</span><span class="compare-time compare-time-new">0 дней</span></li>
+          <li><span class="compare-badge compare-badge-new"><svg class="compare-icon" width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2.5 8.2l3.5 3.5L13.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="compare-text">Готовый сайт за часы</span><span class="compare-time compare-time-new">до 3 часов</span></li>
+        </ul>
+        <div class="compare-total compare-total-new">Итого: <span>до 3 часов</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features container centered-section" id="features">
+    <div class="section-head">
+      <h2><span class="nowrap">Всё для создания</span><br><span class="grad-text nowrap">идеального сайта</span></h2>
+      <p>От анализа конкурентов до публикации — полный цикл создания SEO-оптимизированного сайта в одном инструменте.</p>
+    </div>
+    <a class="split-link features-link" href="#seo">Все возможности <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+    <div class="feature-grid" id="featureGrid">
+      <article class="feature-card" data-reveal>
+        <div class="icon-box">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 8l3 7 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1 3-7z" stroke="url(#gradSpin)" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>AI-генерация контента</h3>
+        <p>Опишите бизнес — получите полноценный сайт с уникальными текстами, изображениями и SEO-оптимизацией за 5 минут.</p>
+      </article>
+
+      <article class="feature-card" data-reveal>
+        <div class="icon-box">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="20" cy="20" r="11" stroke="url(#gradSpin)" stroke-width="2.2"/>
+            <line x1="28" y1="28" x2="38" y2="38" stroke="url(#gradSpin)" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Глубокий SEO-анализ</h3>
+        <p>Анализ конкурентов, оценка сложности ключевых слов, семантическое ядро, прогноз кликабельности и UX-аудит.</p>
+      </article>
+
+      <article class="feature-card" data-reveal>
+        <div class="icon-box">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="8" y="10" width="32" height="24" rx="3" stroke="url(#gradSpin)" stroke-width="2.2"/>
+            <line x1="8" y1="17" x2="40" y2="17" stroke="url(#gradSpin)" stroke-width="2"/>
+            <line x1="14" y1="24" x2="26" y2="24" stroke="url(#gradSpin)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Визуальный редактор</h3>
+        <p>Редактируйте HTML-код и тексты прямо в браузере с моментальным live-превью. Никаких сторонних программ.</p>
+      </article>
+
+      <article class="feature-card" data-reveal>
+        <div class="icon-box">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 8v22M24 30l-8-8M24 30l8-8" stroke="url(#gradSpin)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 36h28" stroke="url(#gradSpin)" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Экспорт и публикация</h3>
+        <p>Выгрузите сайт в ZIP, WordPress или Tilda. Или опубликуйте на нашем хостинге в один клик с SSL и кастомным доменом.</p>
+      </article>
+
+      <article class="feature-card" data-reveal>
+        <div class="icon-box">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="15" stroke="url(#gradSpin)" stroke-width="2.2"/>
+            <path d="M24 9c4 5 4 21 0 30M24 9c-4 5-4 21 0 30M10 24h28" stroke="url(#gradSpin)" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <h3>Мультиязычность и локализация</h3>
+        <p>Генерация сайтов на любом языке. AI определяет язык аудитории и адаптирует контент, tone of voice и культурный контекст.</p>
+      </article>
+
+      <article class="feature-card" data-reveal>
+        <div class="icon-box">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="8" y="10" width="32" height="24" rx="3" stroke="url(#gradSpin)" stroke-width="2.2"/>
+            <circle cx="17" cy="18" r="3" stroke="url(#gradSpin)" stroke-width="2"/>
+            <path d="M11 30l8-7 6 5 5-4 7 6" stroke="url(#gradSpin)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Генерация изображений</h3>
+        <p>AI подбирает и генерирует релевантные изображения для каждого блока. Оптимизированные alt-тексты для SEO из коробки.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SEO 12-STEP -->
+  <section class="seo container centered-section" id="seo">
+    <div class="section-head">
+      <h2>12-этапный <span class="grad-text">SEO-анализ</span> перед генерацией</h2>
+      <p>Прежде чем сгенерировать контент, AI проводит глубокий анализ поисковой выдачи и конкурентов. Каждый этап добавляет данные в SEO-бриф, на основе которого создаётся оптимизированный сайт с максимальным потенциалом ранжирования.</p>
+    </div>
+    <a class="split-link" href="#process">Подробнее о процессе <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+    <div class="seo-carousel" id="seoCarousel">
+      <div class="seo-track" id="seoTrack">
+        <article class="seo-card"><span class="seo-card-num">01</span><h4>Анализ выдачи</h4><p>Изучаем топ поисковой выдачи по вашим запросам и находим точки входа.</p><img class="seo-card-img" src="assets/seo/1.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">02</span><h4>Анализ конкурентов</h4><p>Разбираем структуру, заголовки и контент лидеров вашей ниши.</p><img class="seo-card-img" src="assets/seo/2.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">03</span><h4>Структура страницы</h4><p>Подбираем оптимальный набор блоков на основе лучших практик.</p><img class="seo-card-img" src="assets/seo/3.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">04</span><h4>Языковой анализ</h4><p>Определяем язык и тональность для максимальной релевантности.</p><img class="seo-card-img" src="assets/seo/4.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">05</span><h4>Интент-анализ</h4><p>Определяем намерение пользователя: информационный, коммерческий, транзакционный.</p><img class="seo-card-img" src="assets/seo/5.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">06</span><h4>Скоринг контента</h4><p>Оцениваем качество контента конкурентов и находим слабые места.</p><img class="seo-card-img" src="assets/seo/6.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">07</span><h4>GAP-анализ</h4><p>Выявляем темы и вопросы, которые конкуренты не раскрыли — ваши точки роста.</p><img class="seo-card-img" src="assets/seo/7.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">08</span><h4>Семантический анализ</h4><p>Выделяем ключевые сущности и связи для глубокой релевантности.</p><img class="seo-card-img" src="assets/seo/8.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">09</span><h4>Прогноз кликабельности</h4><p>Подбираем заголовки и описания с максимальным потенциалом кликов.</p><img class="seo-card-img" src="assets/seo/9.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">10</span><h4>Оценка сложности</h4><p>Рассчитываем реальные шансы выйти в топ по каждому запросу.</p><img class="seo-card-img" src="assets/seo/10.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">11</span><h4>UX-аудит</h4><p>Анализируем удобство конкурентов: навигация, CTA, мобильная версия.</p><img class="seo-card-img" src="assets/seo/11.png" alt="" loading="lazy"></article>
+        <article class="seo-card"><span class="seo-card-num">12</span><h4>Сборка SEO-брифа</h4><p>Объединяем все данные в готовый план для генерации контента.</p><img class="seo-card-img" src="assets/seo/12.png" alt="" loading="lazy"></article>
+      </div>
+
+      <button class="seo-arrow seo-arrow-prev" id="seoPrev" aria-label="Предыдущий этап">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="seo-arrow seo-arrow-next" id="seoNext" aria-label="Следующий этап">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="seo-dots" id="seoDots"></div>
+  </section>
+
+  <!-- STAGES -->
+  <section class="stage-scroll" id="process">
+    <div class="stage-sticky">
+      <div class="container stage-inner">
+        <div class="section-head stage-head">
+          <h2>Как проходит<br><span class="grad-text">создание сайта</span></h2>
+          <p>Пять этапов от идеи до готового сайта. Листайте вниз — каждый раскроется по очереди.</p>
+        </div>
+
+        <div class="stage-body">
+        <div class="stage-dots" id="stageDots"></div>
+
+        <div class="stage-panels">
+          <article class="stage-panel active" data-stage="0">
+            <div class="stage-text">
+              <span class="stage-num">01</span>
+              <h3>Анализ ниши</h3>
+              <p>Вы указываете нишу и регион — дальше AI сам изучает конкурентов, спрос и специфику рынка.</p>
+            </div>
+            <div class="stage-visual visual-radar">
+              <div class="radar-ring r1"></div>
+              <div class="radar-ring r2"></div>
+              <div class="radar-ring r3"></div>
+              <div class="radar-pivot"><div class="radar-sweep"></div></div>
+              <span class="radar-dot d1"></span>
+              <span class="radar-dot d2"></span>
+              <span class="radar-dot d3"></span>
+              <span class="radar-label">Ниша: <b>Фотограф</b> · Москва</span>
+            </div>
+          </article>
+
+          <article class="stage-panel" data-stage="1">
+            <div class="stage-text">
+              <span class="stage-num">02</span>
+              <h3>Сбор запросов</h3>
+              <p>Система собирает семантическое ядро и подбирает ключевые запросы, по которым сайт будет продвигаться.</p>
+            </div>
+            <div class="stage-visual visual-tags">
+              <span class="tag-chip">фотограф москва</span>
+              <span class="tag-chip">свадебная съёмка</span>
+              <span class="tag-chip">портретная фотосессия</span>
+              <span class="tag-chip">детский фотограф</span>
+              <span class="tag-chip">фотостудия аренда</span>
+            </div>
+          </article>
+
+          <article class="stage-panel" data-stage="2">
+            <div class="stage-text">
+              <span class="stage-num">03</span>
+              <h3>Создание структуры</h3>
+              <p>AI формирует оптимальную структуру страниц и разделов на основе данных анализа.</p>
+            </div>
+            <div class="stage-visual visual-tree">
+              <svg viewBox="0 0 320 170" fill="none">
+                <defs>
+                  <filter id="treeGlow" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+                <path class="tree-stub" d="M160 58v14" stroke="url(#gradSpin)" stroke-width="2"/>
+                <path class="tree-line" d="M55 72h210M55 72v14M160 72v14M265 72v14" stroke="url(#gradSpin)" stroke-width="1.8"/>
+                <rect class="tree-node" x="120" y="20" width="80" height="38" rx="10" fill="rgba(99,102,241,.07)" stroke="url(#gradSpin)" stroke-width="2.2" filter="url(#treeGlow)"/>
+                <text class="tree-label" x="160" y="43.5">Главная</text>
+                <rect class="tree-node" x="5" y="86" width="100" height="48" rx="10" fill="rgba(99,102,241,.07)" stroke="url(#gradSpin)" stroke-width="2.2" filter="url(#treeGlow)"/>
+                <text class="tree-label" x="55" y="114.5">Портфолио</text>
+                <rect class="tree-node" x="110" y="86" width="100" height="48" rx="10" fill="rgba(99,102,241,.07)" stroke="url(#gradSpin)" stroke-width="2.2" filter="url(#treeGlow)"/>
+                <text class="tree-label" x="160" y="114.5">Услуги</text>
+                <rect class="tree-node" x="215" y="86" width="100" height="48" rx="10" fill="rgba(99,102,241,.07)" stroke="url(#gradSpin)" stroke-width="2.2" filter="url(#treeGlow)"/>
+                <text class="tree-label" x="265" y="114.5">Контакты</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="stage-panel" data-stage="3">
+            <div class="stage-text">
+              <span class="stage-num">04</span>
+              <h3>Генерация текстов</h3>
+              <p>Уникальные тексты пишутся под каждую страницу — без шаблонов и копипаста.</p>
+            </div>
+            <div class="stage-visual visual-text">
+              <span class="text-niche">Ниша: Фотограф · Москва</span>
+              <h4 class="text-heading">Фотосъёмка в Москве — портреты, свадьбы, репортаж</h4>
+              <p class="text-body">Профессиональная съёмка любого формата: от портретных фотосессий до полного репортажа со свадьбы. Обработка — в течение суток, выезд по городу и области.</p>
+            </div>
+          </article>
+
+          <article class="stage-panel" data-stage="4">
+            <div class="stage-text">
+              <span class="stage-num">05</span>
+              <h3>Готовый сайт</h3>
+              <p>Собранный, адаптивный и готовый к публикации сайт — можно сразу редактировать или выгружать.</p>
+            </div>
+            <div class="stage-visual visual-site">
+              <div class="site-bar"><span class="site-dot sd-r"></span><span class="site-dot sd-y"></span><span class="site-dot sd-g"></span><span class="site-url">фотограф-москва.рф</span></div>
+              <div class="site-hero">
+                <span class="site-hero-title">Фотограф в Москве</span>
+                <span class="site-hero-sub">Портреты · Свадьбы · Репортаж</span>
+              </div>
+              <div class="site-row"><span>Портреты</span><span>Love Story</span><span>Репортаж</span></div>
+              <span class="site-badge">Готово</span>
+            </div>
+          </article>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing container centered-section" id="pricing">
+    <div class="section-head">
+      <h2>Прозрачные цены <span class="grad-text">без скрытых платежей</span></h2>
+      <p>Начните бесплатно. Масштабируйтесь по мере роста бизнеса.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="price-card" data-reveal>
+        <h3>Старт</h3>
+        <div class="price-value">Бесплатно</div>
+        <ul class="price-list">
+          <li>5 страниц в месяц</li>
+          <li>2 генерации</li>
+          <li>ZIP-экспорт</li>
+          <li>Базовый SEO-анализ</li>
+          <li>Публикация на поддомене</li>
+        </ul>
+        <a class="btn btn-ghost btn-full" href="https://кнопка-бабло.рф/login">Попробовать бесплатно</a>
+      </article>
+
+      <article class="price-card price-card-pop" data-reveal>
+        <span class="price-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6L22 9.6l-5 4.9 1.2 7-6.2-3.5L5.8 21.5 7 14.5l-5-4.9 7.1-1z"/></svg>
+          Популярный
+        </span>
+        <h3>Про</h3>
+        <div class="price-value">990 ₽<span>/ мес</span></div>
+        <ul class="price-list">
+          <li>50 страниц в месяц</li>
+          <li>30 генераций</li>
+          <li>Все форматы экспорта</li>
+          <li>12-этапный SEO-анализ</li>
+          <li>Кастомный домен</li>
+          <li>Приоритетная поддержка</li>
+        </ul>
+        <a class="btn btn-primary btn-full" href="https://кнопка-бабло.рф/login">Подключить</a>
+      </article>
+
+      <article class="price-card" data-reveal>
+        <h3>Бизнес</h3>
+        <div class="price-value">2 990 ₽<span>/ мес</span></div>
+        <ul class="price-list">
+          <li>Безлимит страниц</li>
+          <li>Безлимит генераций</li>
+          <li>API доступ</li>
+          <li>White-label брендинг</li>
+          <li>Выделенный сервер</li>
+          <li>Персональный менеджер</li>
+        </ul>
+        <a class="btn btn-ghost btn-full" href="https://кнопка-бабло.рф/login">Связаться</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq container centered-section" id="faq">
+    <div class="section-head">
+      <h2>Частые <span class="grad-text">вопросы</span></h2>
+      <p>Ответы на популярные вопросы о платформе, генерации и SEO.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Нужны ли навыки программирования для создания сайта?</span>
+          <svg class="faq-plus" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>Нет. Вы заполняете бриф из 7 шагов, AI генерирует полный сайт с текстами, изображениями и SEO. Для тонкой настройки есть визуальный редактор с live-превью, не требующий знания HTML.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Какие типы сайтов можно создать?</span>
+          <svg class="faq-plus" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>Лендинги, мультистраничные сайты, корпоративные представительства, портфолио и e-commerce каталоги. Каждый тип имеет свою оптимизированную структуру блоков и SEO-стратегию.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Как работает SEO-анализ?</span>
+          <svg class="faq-plus" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>AI изучает поисковую выдачу по вашим запросам, анализирует сайты конкурентов, их структуру, контент и метрики. На основе 12 этапов анализа формируется оптимальный SEO-бриф, который обеспечивает максимальный потенциал ранжирования вашего сайта.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Можно ли экспортировать сайт на свой хостинг?</span>
+          <svg class="faq-plus" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>Да. Скачайте ZIP-архив с готовым HTML/CSS и загрузите на любой хостинг. Также поддерживается прямая выгрузка в WordPress и Tilda, а также публикация на нашем хостинге с SSL и CDN.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>На каких языках можно генерировать контент?</span>
+          <svg class="faq-plus" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>AI поддерживает генерацию на любом языке. Язык определяется автоматически по аудитории и региону, или вы можете указать его вручную. Тон и стиль адаптируются под культурный контекст.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Можно ли перегенерировать отдельные страницы?</span>
+          <svg class="faq-plus" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>Да. Вы можете перегенерировать любую страницу с текстовым фидбеком — AI учтёт ваши пожелания и создаст улучшенную версию, сохраняя контекст всего сайта.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          <span>Насколько уникален генерируемый контент?</span>
+          <svg class="faq-plus" width="16" height="16" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="faq-a"><p>Контент генерируется с нуля на основе SEO-анализа вашей ниши. Каждый текст уникален и оптимизирован под конкретные поисковые запросы. Мы не используем шаблоны и не копируем контент конкурентов.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band" id="cta">
+    <div class="container cta-inner">
+      <h2>Готовы создать сайт, который<br>попадёт в топ поиска?</h2>
+      <p>Зарегистрируйтесь бесплатно. Первые 2 генерации — без оплаты. AI проанализирует конкурентов и создаст оптимизированный сайт за 5 минут.</p>
+      <a class="btn btn-primary btn-lg" href="https://кнопка-бабло.рф/login">
+        Зарегистрироваться бесплатно
+        <svg class="btn-arrow" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <a href="#top" class="logo">
+        <img class="logo-mark" src="assets/logo.png" alt="Кнопка Бабло">
+        Кнопка Бабло
+      </a>
+      <p class="footer-tagline">AI-платформа для создания SEO-оптимизированных сайтов.</p>
+      <p class="footer-copy">© 2026 Кнопка Бабло. Все права защищены.</p>
+    </div>
+    <div class="footer-col">
+      <span class="footer-heading">Платформа</span>
+      <a href="#features">Возможности</a>
+      <a href="#seo">SEO-анализ</a>
+      <a href="#pricing">Тарифы</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-heading">Правовая информация</span>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <span class="footer-soon">Пользовательское соглашение <em>скоро</em></span>
+    </div>
+  </div>
+</footer>
+
+<a class="support-fab" href="https://t.me/Knopka_bablo_SUPPORT" target="_blank" rel="noopener" aria-label="Техподдержка в Telegram">
+  <span class="support-ring"></span>
+  <svg class="support-icon" width="20" height="20" viewBox="0 0 240 240" fill="none">
+    <path d="M186 62L38 118c-9 4-9 10-2 12l38 12 15 46c2 5 4 7 8 7 4 0 6-2 9-5l21-20 43 32c8 5 14 2 16-8l29-137c3-13-5-18-15-13z" fill="url(#gradSpin)"/>
+    <path d="M96 148l87-70-99 60-1 27 13-17z" fill="#0b0d14" fill-opacity=".28"/>
+  </svg>
+  <span class="support-label">Техподдержка</span>
+</a>
+
+<script src="js/shader-bg.js?v=3"></script>
+<script src="js/cursor-trail.js?v=3"></script>
+<script src="js/main.js?v=19"></script>
+</body>
+</html>
