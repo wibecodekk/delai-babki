@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=40">
+<link rel="stylesheet" href="css/style.css?v=48">
 </head>
 <body>
 
@@ -63,12 +63,6 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-video-bg" id="heroVideoWrap">
-      <video class="hero-video" id="heroVideo" muted playsinline preload="auto">
-        <source src="assets/hero.mp4" type="video/mp4">
-      </video>
-    </div>
-
     <div class="container hero-inner">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-dot"></span>AI-платформа для SEO-сайтов</div>
@@ -79,6 +73,13 @@
         <p class="hero-sub">
           Кнопка Бабло — AI-платформа для создания SEO-оптимизированных сайтов. 12-этапный анализ конкурентов, генерация уникального контента, адаптивная вёрстка и публикация в один клик.
         </p>
+
+        <div class="hero-video-bg" id="heroVideoWrap">
+          <video class="hero-video" id="heroVideo" muted playsinline preload="auto">
+            <source src="assets/hero.mp4" type="video/mp4">
+          </video>
+        </div>
+
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="https://кнопка-бабло.рф/login">
             Попробовать бесплатно
@@ -90,7 +91,8 @@
         </div>
         <p class="hero-demo-hint" id="heroDemoHint">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8.5 5.2v13.6a1 1 0 0 0 1.53.85l10.9-6.8a1 1 0 0 0 0-1.7l-10.9-6.8a1 1 0 0 0-1.53.85z" fill="currentColor"/></svg>
-          Нажмите кнопку справа, чтобы посмотреть демонстрацию
+          <span class="hint-text-desktop">Нажмите кнопку справа, чтобы посмотреть демонстрацию</span>
+          <span class="hint-text-mobile">Нажмите кнопку сверху, чтобы посмотреть демонстрацию</span>
         </p>
       </div>
     </div>
@@ -520,7 +522,6 @@
 </a>
 
 <script src="js/shader-bg.js?v=3"></script>
-<script src="js/cursor-trail.js?v=3"></script>
-<script src="js/main.js?v=19"></script>
+<script src="js/main.js?v=20"></script>
 </body>
 </html>

@@ -92,8 +92,9 @@ if (stageDotsWrap) {
   });
 }
 const stageDots = stageDotsWrap ? Array.from(stageDotsWrap.children) : [];
+const stageMobileQuery = window.matchMedia('(max-width:980px)');
 function updateStageScroll(){
-  if (!stageScrollEl || !stagePanels.length) return;
+  if (!stageScrollEl || !stagePanels.length || stageMobileQuery.matches) return;
   const rect = stageScrollEl.getBoundingClientRect();
   const scrollable = rect.height - window.innerHeight;
   let progress = scrollable > 0 ? -rect.top / scrollable : 0;
