@@ -522,7 +522,10 @@ img,svg{display:block;}
     margin-top:28px; margin-bottom:28px;
   }
   .hero-video-bg::after{display:none;}
-  .hero-video-bg .hero-video{object-position:var(--hero-video-x, 85%) center; transform:scale(var(--hero-video-scale, 1)); transform-origin:center center;}
+  .hero-video-bg .hero-video{
+    object-position:center; transform-origin:center center;
+    transform:scale(var(--hero-video-scale, 1.3)) translateX(var(--hero-video-tx, -12%));
+  }
   .compare{position:relative;}
   .compare::before{
     content:''; position:absolute; top:0; left:0; right:0; height:160px;

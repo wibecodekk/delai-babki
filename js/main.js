@@ -51,40 +51,33 @@
 })();
 
 // hidden tuning tool for hero video crop position + size — add ?tune=1 to the URL to show it
+// note: the source video is already ~16:9, matching the box, so object-position has no crop
+// margin to work with — scale (zoom in) creates overflow, then translateX pans within it.
 (function(){
   if (new URLSearchParams(location.search).get('tune') !== '1') return;
   const wrap = document.getElementById('heroVideoWrap');
   if (!wrap) return;
 
-  const savedX = localStorage.getItem('heroVideoX');
+  const savedTx = localStorage.getItem('heroVideoTx');
   const savedScale = localStorage.getItem('heroVideoScale');
-  let x = savedX !== null ? parseInt(savedX, 10) : 85;
-  let scale = savedScale !== null ? parseInt(savedScale, 10) : 100;
-  document.documentElement.style.setProperty('--hero-video-x', x + '%');
+  let tx = savedTx !== null ? parseInt(savedTx, 10) : -12;
+  let scale = savedScale !== null ? parseInt(savedScale, 10) : 130;
+  document.documentElement.style.setProperty('--hero-video-tx', tx + '%');
   document.documentElement.style.setProperty('--hero-video-scale', scale / 100);
 
   const panel = document.createElement('div');
   panel.style.cssText = 'position:fixed; left:12px; right:12px; bottom:12px; z-index:99999; background:rgba(10,11,16,.95); border:1px solid rgba(255,255,255,.2); border-radius:14px; padding:14px 16px; font-family:sans-serif; color:#fff; box-shadow:0 10px 30px rgba(0,0,0,.5);';
   panel.innerHTML =
     '<div style="font-size:13px; margin-bottom:6px; display:flex; justify-content:space-between;">' +
-      '<span>Положение (влево/вправо)</span><span id="tuneValX">' + x + '%</span>' +
-    '</div>' +
-    '<input type="range" id="tuneSliderX" min="0" max="100" value="' + x + '" style="width:100%;">' +
-    '<div style="font-size:13px; margin:12px 0 6px; display:flex; justify-content:space-between;">' +
-      '<span>Размер (зум)</span><span id="tuneValScale">' + scale + '%</span>' +
+      '<span>Размер (зум) — сначала увеличьте</span><span id="tuneValScale">' + scale + '%</span>' +
     '</div>' +
     '<input type="range" id="tuneSliderScale" min="100" max="220" value="' + scale + '" style="width:100%;">' +
-    '<div style="font-size:11px; opacity:.6; margin-top:8px;">Двигайте, пока не встанет как нужно. Значения сохранятся на этом телефоне.</div>';
+    '<div style="font-size:13px; margin:12px 0 6px; display:flex; justify-content:space-between;">' +
+      '<span>Положение (влево/вправо)</span><span id="tuneValTx">' + tx + '%</span>' +
+    '</div>' +
+    '<input type="range" id="tuneSliderTx" min="-40" max="40" value="' + tx + '" style="width:100%;">' +
+    '<div style="font-size:11px; opacity:.6; margin-top:8px;">Сначала зум, потом сдвиг — без зума сдвигать некуда. Значения сохранятся на этом телефоне.</div>';
   document.body.appendChild(panel);
-
-  const sliderX = panel.querySelector('#tuneSliderX');
-  const valLabelX = panel.querySelector('#tuneValX');
-  sliderX.addEventListener('input', () => {
-    x = sliderX.value;
-    document.documentElement.style.setProperty('--hero-video-x', x + '%');
-    valLabelX.textContent = x + '%';
-    localStorage.setItem('heroVideoX', x);
-  });
 
   const sliderScale = panel.querySelector('#tuneSliderScale');
   const valLabelScale = panel.querySelector('#tuneValScale');
@@ -93,6 +86,15 @@
     document.documentElement.style.setProperty('--hero-video-scale', scale / 100);
     valLabelScale.textContent = scale + '%';
     localStorage.setItem('heroVideoScale', scale);
+  });
+
+  const sliderTx = panel.querySelector('#tuneSliderTx');
+  const valLabelTx = panel.querySelector('#tuneValTx');
+  sliderTx.addEventListener('input', () => {
+    tx = sliderTx.value;
+    document.documentElement.style.setProperty('--hero-video-tx', tx + '%');
+    valLabelTx.textContent = tx + '%';
+    localStorage.setItem('heroVideoTx', tx);
   });
 })();
 
